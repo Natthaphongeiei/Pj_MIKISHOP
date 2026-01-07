@@ -74,7 +74,7 @@ class HomeFragment : Fragment() {
 
     private fun resetBottomNavigation() {
         val bottomNavigationView = requireActivity().findViewById<BottomNavigationView>(R.id.Main_bottom_navugation_view)
-        bottomNavigationView.post {
+        bottomNavigationView?.post {
             // รีเซตการเลือกให้กลับไปที่เมนู Home
             bottomNavigationView.selectedItemId = R.id.homeFragment
         }

@@ -8,36 +8,52 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.ImageButton
-import android.widget.TextView
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.natthaphong.mikishopapplication.R
 
 class AddressFragment : Fragment() {
 
-    private lateinit var titleText: TextView
-    private lateinit var backButton: ImageButton
+    private lateinit var bottomNavigationView: BottomNavigationView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_address, container, false)
 
-        setupToolbar(view)
         setupViews(view)
+        setupBottomNavigation(view)
 
         return view
     }
 
-    private fun setupToolbar(view: View) {
-        // กำหนดค่า TextView และ ImageButton จาก layout
-        titleText = view.findViewById(R.id.tvtext) // เปลี่ยนเป็น ID จริงใน layout ของคุณ
-        backButton = view.findViewById(R.id.backbutton) // เปลี่ยนเป็น ID จริงใน layout ของคุณ
+    override fun onResume() {
+        super.onResume()
+        bottomNavigationView.selectedItemId = R.id.addressFragment
+    }
 
-        titleText.text = "ที่อยู่ร้าน"
-        backButton.setOnClickListener {
-            requireActivity().supportFragmentManager.popBackStack()
+    private fun setupBottomNavigation(view: View) {
+        bottomNavigationView = view.findViewById(R.id.Main_bottom_navugation_view)
+
+        bottomNavigationView.setOnNavigationItemSelectedListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.homeFragment -> {
+                    navigateToFragment(HomeFragment())
+                    true
+                }
+                R.id.productFragment -> {
+                    navigateToFragment(ProductFragment())
+                    true
+                }
+                R.id.addressFragment -> {
+                    true
+                }
+                R.id.contactFragment -> {
+                    navigateToFragment(ContactFragment())
+                    true
+                }
+                else -> false
+            }
         }
     }
 
@@ -53,10 +69,16 @@ class AddressFragment : Fragment() {
             try {
                 startActivity(intent)
             } catch (e: Exception) {
-                // ถ้าแอป Google Maps ไม่ติดตั้ง ให้เปิดในบราวเซอร์
                 val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(mapUrl))
                 startActivity(browserIntent)
             }
         }
+    }
+
+    private fun navigateToFragment(fragment: Fragment) {
+        requireActivity().supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .addToBackStack(null)
+            .commit()
     }
 }

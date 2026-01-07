@@ -7,14 +7,91 @@
     android:background="@drawable/bgoren1"
     tools:context=".ContactActivity">
 
-    <include
-        android:id="@+id/toolbar"
-        layout="@layout/toolbar"
+    <!-- Top Header Section with Bottom Navigation -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/frameLayout"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:background="@drawable/orenbox1"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_header_bottom"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Logo Image with shadow -->
+        <ImageView
+            android:id="@+id/logoImage"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/margin_standard"
+            android:layout_marginTop="@dimen/margin_standard"
+            android:contentDescription="@string/logo"
+            android:elevation="4dp"
+            android:src="@drawable/logomikkishop"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.12"
+            tools:ignore="ImageContrastCheck" />
+
+        <!-- Title Text with better spacing -->
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_small"
+            android:layout_marginEnd="@dimen/margin_standard"
+            android:letterSpacing="0.02"
+            android:text="@string/mikki_shop"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold"
+            app:autoSizeMaxTextSize="22sp"
+            app:autoSizeMinTextSize="16sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toBottomOf="@id/logoImage"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/logoImage"
+            app:layout_constraintTop_toTopOf="@id/logoImage" />
+
+        <!-- Bottom Navigation with improved styling -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/Main_bottom_navugation_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/margin_standard"
+            android:layout_marginEnd="@dimen/margin_standard"
+            android:layout_marginBottom="@dimen/margin_standard"
+            android:background="@drawable/bottom_nav_background"
+            android:elevation="12dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:itemActiveIndicatorStyle="@style/BottomNavIndicator"
+            app:itemIconSize="@dimen/bottom_nav_icon_size"
+            app:itemIconTint="@color/bottom_nav_item_color"
+            app:itemPaddingBottom="6dp"
+            app:itemPaddingTop="12dp"
+            app:itemRippleColor="@color/bottom_nav_ripple"
+            app:itemTextAppearanceActive="@style/BottomNavTextActive"
+            app:itemTextAppearanceInactive="@style/BottomNavTextInactive"
+            app:itemTextColor="@color/bottom_nav_item_color"
+            app:labelVisibilityMode="labeled"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.48"
+            app:layout_constraintStart_toStartOf="parent"
+            app:menu="@menu/center_menu" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Guideline for responsive layout -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_header_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.26" />
 
     <!-- Header Title -->
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -28,7 +105,7 @@
         android:elevation="4dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        app:layout_constraintTop_toBottomOf="@+id/frameLayout">
 
         <TextView
             android:layout_width="0dp"
