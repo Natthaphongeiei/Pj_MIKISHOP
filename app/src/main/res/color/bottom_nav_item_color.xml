@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- สีเมื่อเลือก (Active) -->
+    <item android:color="#FF8000" android:state_checked="true" />
+    <!-- สีเมื่อไม่เลือก (Inactive) -->
+    <item android:color="#B3B3B3" android:state_checked="false" />
+</selector>

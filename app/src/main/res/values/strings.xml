@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MIKISHOPApplication</string>
+    <string name="logo">logo</string>
+    <string name="mikki_shop">MIKKI SHOP</string>
+    <string name="bh1">bh1</string>
+    <string name="bh2">bh2</string>
+    <string name="hb3">hb3</string>
+    <string name="bh3">bh3</string>
+    <string name="backg1">backG1</string>
+    <string name="manu">เมนูเเนะนำ</string>
+    <string name="เมนูเเนะนำ">เมนูเเนะนำ</string>
+    <string name="fire">fire</string>
+    <string name="ดูสินค้า">ดูสินค้า</string>
+    <string name="_1_10">1_10</string>
+    <string name="สินค้า">สินค้า</string>
+    <string name="back">back</string>
+    <string name="ค้นหาสินค้า">ค้นหาสินค้า</string>
+    <string name="ค้นหา">ค้นหา</string>
+    <string name="ที่อยู่ร้าน">ที่อยู่ร้าน</string>
+    <string name="google_maps">Google Maps</string>
+    <string name="_6_00_9_00">ร้านเปฺิด 6:00 - 9:00</string>
+    <string name="_6_00_9_000">ร้านเปิดเวลา 6:00 - 9:00</string>
+    <string name="google_maps1">Google Maps</string>
+    <string name="รูปโชว์">รูปโชว์</string>
+    <string name="name">Name</string>
+    <string name="pice">Pice</string>
+    <string name="รายละเอียด">รายละเอียด</string>
+    <string name="facebook">Facebook</string>
+    <string name="l">l</string>
+    <string name="c">c</string>
+    <string name="google_maps2">Google Maps</string>
+    <string name="p">p</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:title="หน้าหลัก"
+        android:icon="@drawable/ichome"/>
+
+    <item
+        android:id="@+id/productFragment"
+        android:title="สินค้า"
+        android:icon="@drawable/icshop"/>
+    <item
+        android:id="@+id/addressFragment"
+        android:title="ที่อยู่ร้าน"
+        android:icon="@drawable/icpin"/>
+    <item
+        android:id="@+id/contactFragment"
+        android:title="ติดต่อ"
+        android:icon="@drawable/icsupport"/>
+
+</menu>
