@@ -23,34 +23,26 @@ class HomeFragment : Fragment() {
 
         val bottomNavigationView = view.findViewById<BottomNavigationView>(R.id.Main_bottom_navugation_view)
 
-        // เพิ่มปุ่ม viewproduct สำหรับไปยังหน้า ProductFragment
         val viewProductButton = view.findViewById<Button>(R.id.viewproduct)
         viewProductButton.setOnClickListener {
-            // เปลี่ยนไปยัง ProductFragment
             navigateToFragment(ProductFragment())
-
-            // อัปเดต Bottom Navigation ให้ไฮไลต์เมนู Product
             bottomNavigationView.selectedItemId = R.id.productFragment
         }
 
         bottomNavigationView.setOnNavigationItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.homeFragment -> {
-                    // อยู่ที่ HomeFragment แล้ว
                     true
                 }
                 R.id.productFragment -> {
-                    // เปลี่ยนไปยัง ProductFragment
                     navigateToFragment(ProductFragment())
                     true
                 }
                 R.id.addressFragment -> {
-                    // เปลี่ยนไปยัง AddressFragment
                     navigateToFragment(AddressFragment())
                     true
                 }
                 R.id.contactFragment -> {
-                    // เปลี่ยนไปยัง ContactFragment
                     navigateToFragment(ContactFragment())
                     true
                 }
@@ -61,7 +53,6 @@ class HomeFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // เมื่อ Fragment นี้กลับมาแสดง ให้รีเซต Bottom Navigation
         resetBottomNavigation()
     }
 
@@ -75,7 +66,6 @@ class HomeFragment : Fragment() {
     private fun resetBottomNavigation() {
         val bottomNavigationView = requireActivity().findViewById<BottomNavigationView>(R.id.Main_bottom_navugation_view)
         bottomNavigationView?.post {
-            // รีเซตการเลือกให้กลับไปที่เมนู Home
             bottomNavigationView.selectedItemId = R.id.homeFragment
         }
     }

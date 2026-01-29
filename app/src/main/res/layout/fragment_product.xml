@@ -20,7 +20,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Logo Image with shadow -->
         <ImageView
             android:id="@+id/logoImage"
             android:layout_width="0dp"
@@ -36,7 +35,6 @@
             app:layout_constraintWidth_percent="0.12"
             tools:ignore="ImageContrastCheck" />
 
-        <!-- Title Text with better spacing -->
         <TextView
             android:id="@+id/titleText"
             android:layout_width="0dp"
@@ -56,7 +54,6 @@
             app:layout_constraintStart_toEndOf="@id/logoImage"
             app:layout_constraintTop_toTopOf="@id/logoImage" />
 
-        <!-- Bottom Navigation with improved styling -->
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/Main_bottom_navugation_view"
             android:layout_width="0dp"
@@ -86,7 +83,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Guideline for responsive layout -->
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_header_bottom"
         android:layout_width="wrap_content"
@@ -119,6 +115,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- 🔴 แก้เฉพาะ Search -->
         <EditText
             android:id="@+id/search"
             android:layout_width="0dp"
@@ -130,6 +127,10 @@
             android:hint="@string/ค้นหาสินค้า"
             android:imeOptions="actionSearch"
             android:inputType="text"
+
+            android:importantForAutofill="no"
+            android:privateImeOptions="disableFullscreen"
+
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:textColor="@color/black"
@@ -161,7 +162,6 @@
         android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/frameLayout3"
         tools:listitem="@layout/item_row" />

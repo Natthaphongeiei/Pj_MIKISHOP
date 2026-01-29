@@ -2,133 +2,130 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bgoren1"
     tools:context=".HomeActivity">
 
-    <!-- Top Header Section -->
+
+
+    <!-- Top Header Section with Elevation -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/frameLayout"
-        android:layout_width="match_parent"
-        android:layout_height="180dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:background="@drawable/orenbox1"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_header_bottom"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Logo Image -->
+        <!-- Logo Image with shadow -->
         <ImageView
             android:id="@+id/logoImage"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/margin_standard"
+            android:layout_marginTop="@dimen/margin_standard"
             android:contentDescription="@string/logo"
+            android:elevation="4dp"
             android:src="@drawable/logomikkishop"
+            app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.12"
             tools:ignore="ImageContrastCheck" />
 
-        <!-- Title Text -->
+        <!-- Title Text with better spacing -->
         <TextView
             android:id="@+id/titleText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="16dp"
+            android:layout_marginStart="@dimen/margin_small"
+            android:layout_marginEnd="@dimen/margin_standard"
+            android:letterSpacing="0.02"
             android:text="@string/mikki_shop"
             android:textColor="@color/white"
-            android:textSize="19sp"
+            android:textSize="@dimen/text_title"
             android:textStyle="bold"
+            app:autoSizeMaxTextSize="22sp"
+            app:autoSizeMinTextSize="16sp"
+            app:autoSizeTextType="uniform"
             app:layout_constraintBottom_toBottomOf="@id/logoImage"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/logoImage"
             app:layout_constraintTop_toTopOf="@id/logoImage" />
 
-        <!-- Button Container -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/innerLayout"
+        <!-- Bottom Navigation with improved styling -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/Main_bottom_navugation_view"
             android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/w1"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/margin_standard"
+            android:layout_marginEnd="@dimen/margin_standard"
+            android:layout_marginBottom="@dimen/margin_standard"
+            android:background="@drawable/bottom_nav_background"
+            android:elevation="12dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:itemActiveIndicatorStyle="@style/BottomNavIndicator"
+            app:itemIconSize="@dimen/bottom_nav_icon_size"
+            app:itemIconTint="@color/bottom_nav_item_color"
+            app:itemPaddingBottom="6dp"
+            app:itemPaddingTop="12dp"
+            app:itemRippleColor="@color/bottom_nav_ripple"
+            app:itemTextAppearanceActive="@style/BottomNavTextActive"
+            app:itemTextAppearanceInactive="@style/BottomNavTextInactive"
+            app:itemTextColor="@color/bottom_nav_item_color"
+            app:labelVisibilityMode="labeled"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.48"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/logoImage">
-
-            <!-- First ImageButton -->
-            <ImageButton
-                android:id="@+id/bh1"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_marginStart="30dp"
-                android:background="@drawable/h1"
-                android:contentDescription="@string/bh1"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="ImageContrastCheck,VisualLintBounds" />
-
-            <!-- Second ImageButton -->
-            <ImageButton
-                android:id="@+id/bh2"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:background="@drawable/h2"
-                android:contentDescription="@string/bh2"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="VisualLintBounds" />
-
-            <!-- Third ImageButton -->
-            <ImageButton
-                android:id="@+id/bh3"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_marginEnd="30dp"
-                android:background="@drawable/h3"
-                android:contentDescription="@string/bh3"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="VisualLintBounds" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            app:menu="@menu/center_menu" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Content Section -->
+    <!-- Guideline for responsive layout -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_header_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.26" />
+
+    <!-- Content Section with Card Style -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/contentLayout"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginStart="@dimen/margin_standard"
+        android:layout_marginTop="@dimen/margin_small"
+        android:layout_marginEnd="@dimen/margin_standard"
+        android:layout_marginBottom="@dimen/margin_standard"
         android:background="@drawable/o2"
+        android:elevation="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/frameLayout">
 
-        <!-- Header with Text and Icon -->
+        <!-- Header with Enhanced Styling -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/headerLayout"
             android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="20dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_medium"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:layout_marginEnd="@dimen/margin_medium"
             android:background="@drawable/w3"
+            android:elevation="2dp"
+            android:minHeight="56dp"
+            android:paddingStart="@dimen/padding_small"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingEnd="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -137,12 +134,16 @@
                 android:id="@+id/menuText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="@dimen/margin_standard"
                 android:fontFamily="@font/thsarabunnew"
+                android:letterSpacing="0.01"
                 android:text="@string/เมนูเเนะนำ"
                 android:textColor="#FF8000"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
+                app:autoSizeMaxTextSize="22sp"
+                app:autoSizeMinTextSize="16sp"
+                app:autoSizeTextType="uniform"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/menuIcon"
                 app:layout_constraintStart_toStartOf="parent"
@@ -150,82 +151,123 @@
 
             <ImageView
                 android:id="@+id/menuIcon"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:layout_marginEnd="16dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginEnd="@dimen/margin_standard"
+                android:contentDescription="@string/เมนูเเนะนำ"
                 android:src="@drawable/dish"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_percent="0.15"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- First Image -->
-        <ImageView
-            android:id="@+id/firstImage"
+        <!-- ScrollView with smooth scrolling -->
+        <androidx.core.widget.NestedScrollView
             android:layout_width="0dp"
-            android:layout_height="160dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/round_image"
-            android:clipToOutline="true"
-            android:contentDescription="@string/รูปโชว์"
-            android:scaleType="centerCrop"
-            android:src="@drawable/s2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/headerLayout"
-            tools:ignore="UnusedAttribute" />
-
-        <!-- Second Image -->
-        <ImageView
-            android:id="@+id/secondImage"
-            android:layout_width="0dp"
-            android:layout_height="160dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/round_image"
-            android:clipToOutline="true"
-            android:contentDescription="@string/รูปโชว์"
-            android:scaleType="centerCrop"
-            android:src="@drawable/s4"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/firstImage"
-            tools:ignore="UnusedAttribute" />
-
-        <!-- Button with Cart Icon -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/buttonLayout"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="40dp"
-            android:layout_marginTop="24dp"
-            android:layout_marginEnd="40dp"
-            android:layout_marginBottom="24dp"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            android:scrollbars="none"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/secondImage">
+            app:layout_constraintTop_toBottomOf="@id/headerLayout">
 
-            <Button
-                android:id="@+id/viewproduct"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:backgroundTint="@color/white"
-                android:fontFamily="@font/thsarabunnew"
-                android:text="@string/ดูสินค้า"
-                android:textColor="#FF8000"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/margin_medium">
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- First Image with enhanced shadow -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/firstImageCard"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="@dimen/margin_medium"
+                    android:layout_marginTop="@dimen/margin_medium"
+                    android:layout_marginEnd="@dimen/margin_medium"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="6dp"
+                    app:layout_constraintDimensionRatio="16:9"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.85">
+
+                    <ImageView
+                        android:id="@+id/firstImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/รูปโชว์"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/s2"
+                        tools:ignore="UnusedAttribute" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Second Image with enhanced shadow -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/secondImageCard"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="@dimen/margin_medium"
+                    android:layout_marginTop="@dimen/margin_standard"
+                    android:layout_marginEnd="@dimen/margin_medium"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="6dp"
+                    app:layout_constraintDimensionRatio="16:9"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/firstImageCard"
+                    app:layout_constraintWidth_percent="0.85">
+
+                    <ImageView
+                        android:id="@+id/secondImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/รูปโชว์"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/s4"
+                        tools:ignore="UnusedAttribute" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Button with modern Material Design -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/viewproduct"
+                    style="@style/Widget.Material3.Button.ElevatedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_button"
+                    android:layout_marginTop="@dimen/margin_large"
+                    android:layout_marginEnd="@dimen/margin_button"
+                    android:backgroundTint="@color/white"
+                    android:elevation="4dp"
+                    android:fontFamily="@font/thsarabunnew"
+                    android:minHeight="56dp"
+                    android:paddingTop="@dimen/padding_small"
+                    android:paddingBottom="@dimen/padding_small"
+                    android:text="@string/ดูสินค้า"
+                    android:textColor="#FF8000"
+                    android:textSize="@dimen/text_medium"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp"
+                    app:icon="@android:drawable/ic_menu_view"
+                    app:iconGravity="textStart"
+                    app:iconTint="#FF8000"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/secondImageCard"
+                    app:layout_constraintWidth_max="400dp"
+                    app:rippleColor="#FFECCC"
+                    app:strokeColor="#FF8000"
+                    app:strokeWidth="2dp" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.core.widget.NestedScrollView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

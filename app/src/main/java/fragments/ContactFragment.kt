@@ -66,7 +66,7 @@ class ContactFragment : Fragment() {
         }
 
         callBtn.setOnClickListener {
-            val phoneNumber = "0950925812"
+            val phoneNumber = "0853358659"
             val intent = Intent(Intent.ACTION_DIAL)
             intent.data = Uri.parse("tel:$phoneNumber")
             startActivity(intent)

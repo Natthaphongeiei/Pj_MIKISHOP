@@ -27,21 +27,18 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // แสดง HomeFragment เป็นหน้าแรก
-        if (savedInstanceState == null) {
-            // เปิดแอพครั้งแรก - แสดงแอนิเมชันยินดีต้อนรับ
-            initializeViews()
-            startWelcomeAnimation()
+        initializeViews()
 
-            // โหลด HomeFragment หลังจากแอนิเมชันเสร็จ
-            Handler(Looper.getMainLooper()).postDelayed({
-                supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_container, HomeFragment())
-                    .commit()
-            }, 3200) // รอให้แอนิเมชันเล่นเสร็จก่อน
+        if (savedInstanceState == null) {
+            // เปิดแอพครั้งแรก - โหลด HomeFragment ทันทีแต่ยังไม่แสดง
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, HomeFragment())
+                .commit()
+
+            // แสดงแอนิเมชันยินดีต้อนรับ
+            startWelcomeAnimation()
         } else {
             // กลับมาจาก rotate หรือ configuration change - ข้ามแอนิเมชัน
-            initializeViews()
             welcomeOverlay.visibility = View.GONE
             mainContent.visibility = View.VISIBLE
             // Fragment จะถูก restore อัตโนมัติ

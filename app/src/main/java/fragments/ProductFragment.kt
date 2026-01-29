@@ -1,12 +1,13 @@
 package fragments
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.EditText
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -60,9 +61,7 @@ class ProductFragment : Fragment() {
                     navigateToFragment(HomeFragment())
                     true
                 }
-                R.id.productFragment -> {
-                    true
-                }
+                R.id.productFragment -> true
                 R.id.addressFragment -> {
                     navigateToFragment(AddressFragment())
                     true
@@ -104,13 +103,25 @@ class ProductFragment : Fragment() {
         adapter.updateData(productList)
     }
 
+    // 🔴 แก้เฉพาะ Search Logic
     private fun setupSearchFunction() {
+
+        // ป้องกันไม่ให้ระบบ resize layout ตอนโฟกัส Search
+        searchEditText.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                requireActivity().window.setSoftInputMode(
+                    WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN
+                )
+            }
+        }
+
         searchEditText.addTextChangedListener(object : android.text.TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 adapter.filter.filter(s) {
-                    emptyTextView.visibility = if (adapter.itemCount == 0) View.VISIBLE else View.GONE
+                    emptyTextView.visibility =
+                        if (adapter.itemCount == 0) View.VISIBLE else View.GONE
                 }
             }
 
